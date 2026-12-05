@@ -1,11 +1,11 @@
 # 정산·입금 대조 규칙 1종 (무료 샘플)
 
-> 무료 샘플 3종 중 하나입니다 — ① 문의 자동 분류(n8n Lite) · ② 정산 대조 규칙(Claude Code·Cursor) · ③ 정산 대조 시트(30행 맛보기).
+> 무료 샘플 3종 중 하나입니다 — ① [문의 자동 분류(n8n Lite)](https://github.com/MoonHyungKo/n8n-free-samples) · ② 정산 대조 규칙(Claude Code·Cursor, 이 저장소) · ③ [정산 대조 시트(30행 맛보기)](https://github.com/MoonHyungKo/settlement-free-sample).
 
 AI(Claude Code·Cursor)에게 **"월말 정산 대조"를 시키는 규칙 파일 1개**와 그 규칙이 실제로 내놓는
 **입력/기대 출력 1쌍**, 그리고 그 숫자를 **다시 계산해 확인하는 검사 스크립트**입니다.
 
-유료 키트(규칙 8종 + 샘플 8쌍 + 검사 560항목)에서 **03번 규칙 하나만** 떼어 왔습니다.
+유료 키트(규칙 8종 + 샘플 8쌍 + 검사 579항목)에서 **03번 규칙 하나만** 떼어 왔습니다.
 돈을 내기 전에 "이게 무슨 물건인지"를 2분 안에 확인하시라고 올립니다.
 
 ---
@@ -58,10 +58,11 @@ python3 check.py
 ## 3. 들어 있는 것
 
 ```
-rules/03-settlement-check.md          규칙 1종 (60줄, 8개 목차 고정)
+rules/03-settlement-check.md          규칙 1종 (59줄, 8개 목차 고정)
 samples/03-settlement-check.input.md  11월 정산 상황 + 판매/입금 CSV 2개
 samples/03-settlement-check.output.md 기대 출력 (670,000 / 500,000 / 170,000)
 check.py                              위 숫자를 다시 계산해 대조
+verify_free_sample.py                 이 폴더 자체 검사 (49항목)
 LICENSE                               사용 범위
 ```
 
@@ -84,7 +85,7 @@ Cursor를 쓴다면 `rules/*.md` 대신 `.cursor/rules/*.mdc` 형식을 씁니�
 ## 6. 유료 키트 (같은 형식의 규칙 8종)
 
 이 샘플은 8종 중 1종입니다. 유료 키트에는 주간 보고, 견적·청구, 회의 메모, 고객 답변,
-콘텐츠 초안, 파일 정리, 납품 검수가 같은 형식으로 들어 있고, **샘플 8쌍과 검사 560항목**이 함께 갑니다.
+콘텐츠 초안, 파일 정리, 납품 검수가 같은 형식으로 들어 있고, **샘플 8쌍과 검사 579항목**이 함께 갑니다.
 
 - 구성·가격·검증 결과: [Gumroad — Claude Code & Cursor Work Kit (영문판 $19)](https://unisolm.gumroad.com/l/claude-cursor-work-kit) 에서 확인할 수 있습니다. 국문판은 크몽 등록 심사 중입니다.
 - 이 저장소의 규칙과 유료 키트의 규칙은 **같은 원본**입니다. 샘플은 잘라 낸 것이 아니라 그대로입니다.
@@ -98,10 +99,12 @@ Cursor를 쓴다면 `rules/*.md` 대신 `.cursor/rules/*.mdc` 형식을 씁니�
 
 ### English
 
-One rule out of the paid kit (8 rules, 8 input/output pairs, 560 self-checks). It turns a month-end sales export and a bank export into totals, the exact gap, part payments and unpaid orders — and it proves the arithmetic instead of describing it.
+One rule out of the paid kit (8 rules, 8 input/output pairs, 579 self-checks). It turns a month-end sales export and a bank export into totals, the exact gap, part payments and unpaid orders — and it proves the arithmetic instead of describing it.
 
 ```
 python3 check.py
 ```
 
 recomputes the sample from the CSV and compares it with the expected output. Change 170,000 to 130,000 in that output and the check fails, so the check is not decoration. Python 3 only: no account, no API key, no paid AI subscription. The other seven rules, the eight sample pairs and the verifier ship with the paid kit (English, $19): https://unisolm.gumroad.com/l/claude-cursor-work-kit
+
+The other two free samples in this series: [n8n inquiry triage workflow](https://github.com/MoonHyungKo/n8n-free-samples) and [settlement reconciler sheet, 30 rows](https://github.com/MoonHyungKo/settlement-free-sample).
